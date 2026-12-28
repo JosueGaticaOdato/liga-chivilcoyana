@@ -30,8 +30,7 @@ return new class extends Migration
       $table->unsignedSmallInteger('perdidos')->default(0);
       $table->unsignedSmallInteger('goles_favor')->default(0);
       $table->unsignedSmallInteger('goles_contra')->default(0);
-      $table->smallInteger('diferencia_goles')
-        ->storedAs('goles_favor - goles_contra');
+      $table->smallInteger('diferencia_goles')->default(0);
       $table->unsignedSmallInteger('puntos')->default(0);
       $table->unsignedSmallInteger('puntos_deducidos')->default(0);
 
