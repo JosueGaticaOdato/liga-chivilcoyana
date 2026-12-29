@@ -54,22 +54,14 @@ class PartidoResource extends JsonResource
                 ] : null;
             }),
             'local' => $this->whenLoaded('equipoLocal', function () {
-                $equipo = $this->equipoLocal;
-
-                return $equipo ? [
-                    'id' => $equipo->id,
-                    'nombre' => $equipo->nombre ? : $equipo->club?->nombre,
-                    'escudo' => $equipo->club?->escudo,
-                ] : null;
+                return $this->equipoLocal?->club
+                    ? new ClubResource($this->equipoLocal->club)
+                    : null;
             }),
             'visitante' => $this->whenLoaded('equipoVisitante', function () {
-                $equipo = $this->equipoVisitante;
-
-                return $equipo ? [
-                    'id' => $equipo->id,
-                    'nombre' => $equipo->nombre ? : $equipo->club?->nombre,
-                    'escudo' => $equipo->club?->escudo,
-                ] : null;
+                return $this->equipoVisitante?->club
+                    ? new ClubResource($this->equipoVisitante->club)
+                    : null;
             }),
             'estadio' => $this->whenLoaded('estadio', function () {
                 return $this->estadio ? [
