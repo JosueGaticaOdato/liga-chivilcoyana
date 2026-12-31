@@ -22,6 +22,7 @@ export type EstadoPartido =
  */
 export interface Partido {
   id: number;
+  slug: string;
 
   // Foreign keys
   torneo: Torneo;
@@ -30,7 +31,7 @@ export interface Partido {
 
   jornada: number;
   llave: string;
-  partido: Partido;
+  partido_vuelta: Partido;
 
   // Foreign keys equipo y estadio
   local: Club;
@@ -41,8 +42,9 @@ export interface Partido {
   estado: EstadoPartido;
 
   // Goles
-  goles_local: number;
-  goles_visitante: number;
-  goles_local_penales: number;
-  goles_visitante_penales: number;
+  goles_local: number | null;
+  goles_visitante: number | null;
+
+  goles_local_penales: number | null;
+  goles_visitante_penales: number | null;
 }

@@ -35,7 +35,7 @@ const coloresEstado: Record<EstadoPartido, string> = {
 export default function PartidoCard({ partido }: PartidoCardProps) {
   return (
     <article className="w-full max-w-120 rounded-2xl bg-(--color-blanco) p-6 font-(--fuente-primaria) shadow-(--sombra-suave) transition-transform duration-300 ease-in-out lg:hover:-translate-y-1">
-      <a href={`/partidos/${partido.id}`} className="flex flex-col gap-6">
+      <a href={`/partidos/${partido.slug}`} className="flex flex-col gap-6">
         <header className="flex items-center justify-between">
           <time
             dateTime={`formatDatePartido(partido.fecha_hora)`}

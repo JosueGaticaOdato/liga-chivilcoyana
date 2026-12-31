@@ -43,12 +43,21 @@ class PartidoController
         //
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Partido $partido)
     {
-        //
+        //Cargar relaciones
+        $partido->load([
+            'torneo',
+            'fase',
+            'zona',
+            'equipoLocal',
+            'equipoVisitante',
+            'estadio'
+        ]);
+
+        return (new PartidoResource($partido))
+            ->response()
+            ->setStatusCode(200);
     }
 
     /**

@@ -19,3 +19,17 @@ export async function getPartidos(): Promise<Partido[]> {
 
   return response.data;
 }
+
+/**
+ * Obtiene un partido dado su slug
+ *
+ * @param id - Identificador único del partido en el back
+ * @returns Información del partido solicitado.
+ */
+export const getPartido = cache(
+  async (id: Number): Promise<Partido> => {
+    const response = await apiFetch<{ data: Partido }>(`/partidos/${id}`);
+
+    return response.data;
+  },
+);

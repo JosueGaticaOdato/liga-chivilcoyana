@@ -19,6 +19,7 @@ class PartidoResource extends JsonResource
             'llave' => $this->llave,
             'fecha_hora' => $this->fecha_hora,
             'estado' => $this->estado,
+            'slug' => $this->generarSlug(),
 
             # Goles
             'goles_local' => $this->goles_local,

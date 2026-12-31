@@ -21,3 +21,4 @@ Route::get('/torneos', TorneoController::class . '@index');
 /* ===== PARTIDOS ===== */
 
 Route::get('/partidos', PartidoController::class . '@index');
+Route::get('/partidos/{partido:id}', PartidoController::class . '@show');

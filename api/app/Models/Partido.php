@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Partido extends Model
 {
@@ -69,5 +70,21 @@ class Partido extends Model
   public function eventoPartidos()
   {
     return $this->hasMany(EventoPartido::class);
+  }
+
+  // Generacion de Slug para URL
+  public function generarSlug(): string
+  {
+    $local = Str::slug(
+      $this->equipoLocal->club->nombre
+    );
+
+    $visitante = Str::slug(
+      $this->equipoVisitante->club->nombre
+    );
+
+    $fecha = $this->fecha_hora->format('Y-m-d');
+
+    return "{$local}-vs-{$visitante}-{$fecha}-{$this->id}";
   }
 }
