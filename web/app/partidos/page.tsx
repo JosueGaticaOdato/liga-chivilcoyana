@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import { getPartidos } from "@/src/services/partidoService";
 import HeaderPage from "@/src/components/layout/HeaderPages";
-import PartidoCard from "@/src/components/partidos/PartidoCard";
+import PartidoCard from "@/src/components/partidos/partido-card";
 
 /**
  * Metadatos estáticos de la página para optimización SEO

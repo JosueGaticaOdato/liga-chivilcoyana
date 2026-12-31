@@ -5,10 +5,13 @@
  */
 
 import HeaderPage from "@/src/components/layout/HeaderPages";
+import PartidoInfo from "@/src/components/partidos/partido-info";
+import PartidoMarcador from "@/src/components/partidos/partido-marcador";
 import { getClubBySlug } from "@/src/services/clubService";
 import { getPartido } from "@/src/services/partidoService";
-import { formatDate } from "@/src/utils/date";
+import { formatDate, formatTime } from "@/src/utils/date";
 import { obtenerIdDesdeSlug } from "@/src/utils/partido-url";
+
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 
@@ -55,21 +58,13 @@ export default async function PartidoPage({ params }: PartidoPageProps) {
 
   return (
     <>
-      <main>
-        <h1>
-          {partido.local.nombre}
-          {" vs "}
-          {partido.visitante.nombre}
-        </h1>
+      <HeaderPage
+        title={`Torneo ${partido.torneo.nombre}`}
+        subtitle={`Fecha ${partido.jornada}`}
+      />
+      <PartidoInfo partido={partido}/>
 
-        <p>{partido.fecha_hora}</p>
-
-        <p>
-          {partido.goles_local}
-          {" - "}
-          {partido.goles_visitante}
-        </p>
-      </main>
+      <PartidoMarcador partido={partido}/>
     </>
   );
 }
