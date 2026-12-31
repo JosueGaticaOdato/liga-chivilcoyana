@@ -26,20 +26,19 @@ export const metadata: Metadata = {
 export default async function PartidosPage() {
   try {
     const partidos = await getPartidos();
-  
+
     return (
       <>
         <HeaderPage title="Partidos" />
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-[1.2rem] p-8">
+        <section className="grid grid-cols-1 justify-items-center gap-[1.2rem] p-8 md:grid-cols-2 lg:grid-cols-3">
           {partidos.map(function (partido) {
             return <PartidoCard key={partido.id} partido={partido} />;
           })}
         </section>
       </>
-    )
-  
+    );
   } catch {
-    return <div>H1</div>
+    return <div>H1</div>;
   }
-  return 
+  return;
 }

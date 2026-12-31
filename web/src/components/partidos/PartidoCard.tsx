@@ -25,7 +25,6 @@ const coloresEstado: Record<EstadoPartido, string> = {
   postergado: "bg-(--color-warning)",
 };
 
-
 /**
  * Renderiza la tarjeta de un partido
  *
@@ -52,7 +51,7 @@ export default function PartidoCard({ partido }: PartidoCardProps) {
             </span>
           ) : (
             <span
-              className={`text-xs font-bold py-1 px-3 rounded uppercase text-(--color-letras-secundario) ${
+              className={`rounded px-3 py-1 text-xs font-bold text-(--color-letras-secundario) uppercase ${
                 coloresEstado[partido.estado]
               }`}
             >

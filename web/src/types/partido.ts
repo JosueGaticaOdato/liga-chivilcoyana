@@ -15,11 +15,7 @@ import { Zona } from "./zona";
  * Tipos de estado que puede tener el partido.
  */
 export type EstadoPartido =
-  | "programado"
-  | "en_vivo"
-  | "finalizado"
-  | "suspendido"
-  | "postergado";
+  "programado" | "en_vivo" | "finalizado" | "suspendido" | "postergado";
 
 /**
  * Representa un partido dentro del sistema.
@@ -40,7 +36,7 @@ export interface Partido {
   local: Club;
   visitante: Club;
   estadio: Estadio;
-  
+
   fecha_hora: string;
   estado: EstadoPartido;
 

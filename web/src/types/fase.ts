@@ -10,9 +10,7 @@ import { Torneo } from "./torneo";
  * Tipos de competición disponibles para una fase.
  */
 export type TipoFase =
-  | "round_robin"
-  | "eliminacion_simple"
-  | "eliminacion_ida_vuelta";
+  "round_robin" | "eliminacion_simple" | "eliminacion_ida_vuelta";
 
 /**
  * Representa una fase dentro del sistema.

@@ -6,9 +6,9 @@
 
 /**
  * Envoltorio (wrapper) genérico para estandarizar las respuestas de la API.
- * 
+ *
  * @template T - El tipo de estructura de datos que se espera recibir.
  */
 export type ApiResponse<T> = {
   data: T;
-}
+};
