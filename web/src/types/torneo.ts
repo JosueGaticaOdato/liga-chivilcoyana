@@ -20,8 +20,16 @@ export interface Torneo {
   categoria: Categoria;
 
   slug: String;
-  fecha_inicio: String;
-  fecha_fin: String;
-  descripcion: String;
   estado: TorneoEstado;
+}
+
+/**
+ * Representa un torneo completo dentro del sistema.
+ * Extiende de los campos de Torneo
+ */
+export interface TorneoDetail extends Torneo {
+  fecha_inicio: string;
+  fecha_fin: string;
+  cantidad_equipos: number;
+  descripcion: String;
 }

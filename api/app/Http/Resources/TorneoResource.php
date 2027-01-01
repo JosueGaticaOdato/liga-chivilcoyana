@@ -29,7 +29,7 @@ class TorneoResource extends JsonResource
           'id' => $this->categoria->id,
           'nombre' => $this->categoria->nombre,
         ] : null;
-      }),
+      })
     ];
   }
 }

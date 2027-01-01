@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\TorneoResource;
+use App\Http\Resources\TorneoDetailResource;
 use App\Models\Torneo;
+use App\Models\EquipoCompeticion;
 use Illuminate\Http\Request;
 
 class TorneoController
@@ -30,12 +32,24 @@ class TorneoController
     //
   }
 
-  /**
-   * Display the specified resource.
-   */
-  public function show(string $id)
+  public function show(Torneo $torneo)
   {
-    //
+    // Cargar relacion
+    $torneo->load(['temporada', 'categoria']);
+
+    // Equipos de ese torneo
+    $torneo->cantidad_equipos = EquipoCompeticion::whereHas(
+        'zona.fase',
+        function ($query) use ($torneo) {
+            $query->where('torneo_id', $torneo->id);
+        }
+    )
+    ->distinct()
+    ->count('equipo_id');
+
+    return (new TorneoDetailResource($torneo))
+      ->response()
+      ->setStatusCode(200);
   }
 
   /**

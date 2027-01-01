@@ -17,6 +17,7 @@ Route::get('/clubes/{club:slug}', ClubController::class . '@show');
 /* ===== TORNEOS ===== */
 
 Route::get('/torneos', TorneoController::class . '@index');
+Route::get('/torneos/{torneo:slug}', TorneoController::class . '@show');
 
 /* ===== PARTIDOS ===== */
 

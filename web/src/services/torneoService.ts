@@ -7,7 +7,7 @@
 import { cache } from "react";
 import { apiFetch } from "../lib/api";
 import { ApiResponse } from "../types/api";
-import { Torneo } from "../types/torneo";
+import { Torneo, TorneoDetail } from "../types/torneo";
 
 /**
  * Obtiene la lista completa de los torneos activos
@@ -28,8 +28,8 @@ export async function getTorneos(): Promise<Torneo[]> {
  * @param slug - Identificador único del torneo en la URL.
  * @returns Información del torneo solicitado.
  */
-export const getTorneoBySlug = cache(async (slug: string): Promise<Torneo> => {
-  const response = await apiFetch<{ data: Torneo }>(`/torneos/${slug}`);
+export const getTorneoBySlug = cache(async (slug: string): Promise<TorneoDetail> => {
+  const response = await apiFetch<{ data: TorneoDetail }>(`/torneos/${slug}`);
 
   return response.data;
 });
