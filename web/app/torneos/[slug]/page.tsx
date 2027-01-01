@@ -56,19 +56,17 @@ export default async function TorneoPage({ params }: TorneoPageProps) {
       />
 
       <main className="mx-4 flex flex-col gap-8 lg:mx-40 lg:grid lg:grid-cols-5">
-        
         {/* Informacion del toreno */}
         <TorneoInfo torneo={torneo} />
 
         {/* Tabla de posiciones */}
-        <TorneoTabla torneo={torneo} />
+        <TorneoTabla slug={torneo.slug} tabla={torneo.tabla} />
 
         {/* Sobre el torneo */}
         <TorneoDescripcion torneo={torneo} />
 
         {/* Partidos del torneo */}
         <TorneoPartidos torneo={torneo} />
-
       </main>
     </>
   );

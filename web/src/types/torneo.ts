@@ -5,6 +5,8 @@
  */
 
 import { Categoria } from "./categoria";
+import { Partido } from "./partido";
+import { EquipoCompeticion } from "./tabla-posiciones";
 import { Temporada } from "./temporada";
 
 export type TorneoEstado = "planificado" | "en_curso" | "finalizado";
@@ -32,4 +34,10 @@ export interface TorneoDetail extends Torneo {
   fecha_fin: string;
   cantidad_equipos: number;
   descripcion: String;
+
+  //Tabla de posiciones
+  tabla: EquipoCompeticion[];
+
+  //Partidos
+  partidos: Partido[];
 }

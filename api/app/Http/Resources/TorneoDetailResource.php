@@ -35,10 +35,17 @@ class TorneoDetailResource extends JsonResource
       'fecha_fin' => $this->fecha_fin,
       'descripcion' => $this->descripcion,
 
-       // Atributos calculados
+      // Atributos calculados
       'cantidad_equipos' => $this->cantidad_equipos,
       
+      // Información deportiva
+      'tabla' => EquipoCompeticionResource::collection(
+          $this->tabla
+      ),
 
+      'partidos' => PartidoResource::collection(
+          $this->partidos
+      ),
     ];
   }
 }

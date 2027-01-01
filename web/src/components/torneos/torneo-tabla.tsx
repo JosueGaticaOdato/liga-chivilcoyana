@@ -18,12 +18,15 @@ import {
 import { formatDate, formatDatePartido, formatTime } from "@/src/utils/date";
 import { Torneo, TorneoDetail } from "@/src/types/torneo";
 import TorneoInfoItem from "./torneo-info-item";
+import TablaPosiciones from "./tabla-posicione";
+import { EquipoCompeticion } from "@/src/types/tabla-posiciones";
 
 /**
  * Propiedades esperadas por el componente TorneoTabla
  */
 type TorneoTablaProps = {
-  torneo: TorneoDetail;
+  slug: String;
+  tabla: EquipoCompeticion[];
 };
 
 /**
@@ -33,7 +36,7 @@ type TorneoTablaProps = {
  * @param props.partido - Objeto con la informacion del partido a renderizar
  * @returns Elemento TSX que representa la tarjeta del partido
  */
-export default function TorneoTabla({ torneo }: TorneoTablaProps) {
+export default function TorneoTabla({ slug, tabla }: TorneoTablaProps) {
   return (
     <section className="w-full lg:col-span-4 lg:row-span-2 lg:row-start-2">
       <div className="flex flex-col items-center justify-between gap-4 p-4 md:flex-row md:gap-0">
@@ -44,9 +47,9 @@ export default function TorneoTabla({ torneo }: TorneoTablaProps) {
         </h2>
 
         {/* LINK */}
-        {torneo.cantidad_equipos > 0 && (
+        {tabla.length > 0 && (
           <Link
-            href={`/torneos/${torneo.slug}/tabla`}
+            href={`/torneos/${slug}/tabla`}
             className="flex items-center gap-2 text-base text-(--color-links) transition-all duration-300 lg:hover:border-b lg:hover:border-(--color-links) lg:hover:text-[1.1rem]"
           >
             Ver tabla completa
@@ -56,8 +59,7 @@ export default function TorneoTabla({ torneo }: TorneoTablaProps) {
         )}
       </div>
 
-      {/* // ! Tiene que ser tabla, no cantidad de equipos */}
-      {torneo.cantidad_equipos === 0 ? (
+      {tabla.length === 0 ? (
         <p className="flex items-center justify-center py-6 text-(--color-letras-terceario)">
           No hay datos de tabla disponibles.
         </p>
@@ -65,6 +67,7 @@ export default function TorneoTabla({ torneo }: TorneoTablaProps) {
         <article>
           <div className="w-full overflow-x-auto [webkit-overflow-scrolling:touch]">
             {/* <x-tabla-posiciones :equipos="$tabla" :limit="$limite" variant="simple" /> */}
+            {<TablaPosiciones equipos={tabla} limit={5} variant="simple" />}
           </div>
         </article>
       )}
