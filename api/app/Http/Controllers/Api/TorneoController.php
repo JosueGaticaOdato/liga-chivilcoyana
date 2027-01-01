@@ -37,15 +37,29 @@ class TorneoController
     // Cargar relacion
     $torneo->load(['temporada', 'categoria']);
 
-    // Equipos de ese torneo
-    $torneo->cantidad_equipos = EquipoCompeticion::whereHas(
+    // Obtener equipos participantes
+    $tabla = EquipoCompeticion::whereHas(
         'zona.fase',
         function ($query) use ($torneo) {
             $query->where('torneo_id', $torneo->id);
         }
     )
-    ->distinct()
-    ->count('equipo_id');
+    ->with(['equipo.club'])
+    ->get();
+
+    // Cantidad de equipos únicos
+    $torneo->cantidad_equipos = $tabla
+        ->pluck('equipo_id')
+        ->unique()
+        ->count();
+
+    // Obtener solamente 3 partidos
+    $torneo->partidos = $torneo->partidos()
+        ->with(['equipoLocal', 'equipoVisitante'])
+        ->limit(3)
+        ->get();
+
+    $torneo->tabla = $tabla;
 
     return (new TorneoDetailResource($torneo))
       ->response()
